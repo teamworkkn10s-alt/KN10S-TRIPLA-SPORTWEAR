@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KN10S — Discover Design</title>
+
+  <!-- ==================================================
+       PANDUAN EDIT GAMBAR:
+       1. Buka folder images.
+       2. Ganti gambar desain-01.svg, desain-02.svg, dst.
+       3. Pakai nama file yang sama agar tidak perlu ubah HTML.
+       4. Bisa juga ubah src gambar di bagian DATA DESAIN.
+       Format gambar: JPG, PNG, WEBP, SVG.
+       ================================================== -->
+
+  <style>
+    /* 01. WARNA WEBSITE */
+    :root {
+      --background: #090909;
+      --surface: #121212;
+      --surface-light: #1b1b1b;
+      --border: #303030;
+      --text: #f5f5f5;
+      --muted: #999999;
+      --white: #ffffff;
+    }
+
+    /* 02. PENGATURAN DASAR */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    /* 03. HEADER DAN MENU */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 75px;
+      padding: 0 5%;
+      background: rgba(9, 9, 9, .96);
+      border-bottom: 1px solid var(--border);
+    }
+
+.btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-kembali:hover {
+    background: white;
+    color: black;
+}
+
+/* ICON PANAH */
+.icon-kembali {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* LOGO KN10S */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 400px;
+    height: 42px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0) invert(1);
+}
+
+.logo small {
+    margin-top: 2px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+    .menu { display: flex; gap: 25px; }
+    .menu a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .menu a:hover { color: var(--white); }
+    .menu-button {
+      display: none;
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 24px;
+    }
+
+    /* 04. TOMBOL */
+    .button {
+      display: inline-block;
+      padding: 13px 19px;
+      border: 1px solid var(--white);
+      border-radius: 3px;
+      background: var(--white);
+      color: #111111;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: #555555;
+    }
+
+    /* 05. HERO / BANNER UTAMA */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      max-width: 1400px;
+      margin: auto;
+      padding: 75px 5%;
+    }
+    .eyebrow {
+      color: #aaaaaa;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+    .hero h1 {
+      margin: 18px 0;
+      font-size: clamp(45px, 6vw, 80px);
+      line-height: .98;
+      letter-spacing: -4px;
+    }
+    .hero h1 span { color: #777777; }
+    .hero p {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .hero-buttons { display: flex; gap: 10px; margin-top: 25px; }
+    .hero-image {
+      width: 50%;
+      height: 390px;
+      object-fit: cover;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+    }
+
+    /* 06. AREA GALERI DAN FILTER */
+    .section {
+      max-width: 1400px;
+      margin: auto;
+      padding: 40px 5%;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    .section-heading h2 { margin: 8px 0 0; font-size: 28px; }
+    .section-heading p { color: var(--muted); font-size: 12px; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 20px; }
+    .search, .sort {
+      min-height: 45px;
+      padding: 0 14px;
+      border: 1px solid #383838;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--white);
+    }
+    .search { flex: 1; min-width: 0; }
+    .sort { min-width: 145px; }
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .category-button {
+      padding: 9px 15px;
+      border: 1px solid #383838;
+      border-radius: 25px;
+      background: transparent;
+      color: #bbbbbb;
+      font-size: 11px;
+    }
+    .category-button.active,
+    .category-button:hover {
+      background: var(--white);
+      color: #111111;
+      border-color: var(--white);
+    }
+
+    /* 07. KARTU DESAIN
+       Gambar kartu diambil dari folder images.
+       Untuk mengganti gambar, edit nilai image pada DATA DESAIN. */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+    .design-card {
+      overflow: hidden;
+      border: 1px solid #292929;
+      background: var(--surface);
+      transition: transform .2s, border-color .2s;
+    }
+    .design-card:hover { transform: translateY(-4px); border-color: #777777; }
+    .design-card img {
+      display: block;
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      background: var(--surface-light);
+    }
+    .design-info { padding: 14px; }
+    .design-info h3 { margin: 0 0 7px; font-size: 14px; }
+    .design-info p { margin: 0; color: var(--muted); font-size: 11px; }
+    .design-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .design-code { color: #888888; font-size: 10px; }
+    .detail-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--white);
+      font-size: 10px;
+      text-decoration: underline;
+    }
+    .empty-message {
+      display: none;
+      padding: 40px;
+      border: 1px dashed #444444;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 08. BAGIAN UPLOAD */
+    .upload-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin: 40px 5%;
+      padding: 35px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .upload-section h2 { margin: 10px 0; }
+    .upload-section p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .file-name { margin-top: 10px; color: var(--muted); font-size: 11px; }
+
+    /* 09. FOOTER */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 28px 5%;
+      border-top: 1px solid var(--border);
+      color: #888888;
+      font-size: 11px;
+    }
+    .footer strong { color: var(--white); letter-spacing: 2px; }
+
+    /* 10. POPUP PREVIEW */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #000000dd;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      padding: 25px;
+      border: 1px solid #444444;
+      background: #121212;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 25px;
+    }
+    .modal-image {
+      display: block;
+      width: 100%;
+      max-height: 380px;
+      margin: 20px 0;
+      object-fit: contain;
+      background: #1b1b1b;
+    }
+
+    /* 11. RESPONSIVE UNTUK HP DAN TABLET */
+    @media (max-width: 950px) {
+      .design-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-image { height: 320px; }
+    }
+    @media (max-width: 700px) {
+      .header { min-height: 65px; }
+      .menu-button { display: block; }
+      .menu {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        padding: 20px 5%;
+        background: #111111;
+      }
+      .menu.open { display: flex; }
+      .hero { grid-template-columns: 1fr; padding-top: 45px; }
+      .hero-image { height: 270px; }
+      .design-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .design-card img { height: 185px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .upload-section { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .footer { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .design-card img { height: 155px; }
+      .hero-buttons { flex-wrap: wrap; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ==================================================
+       BAGIAN 1 — HEADER
+       Ubah tulisan logo dan menu di sini.
+       ================================================== -->
+  <header class="header">
+    <a class="btn-kembali" href="KN10S.html" aria-label="Kembali ke halaman utama KN10S">
+      <svg class="icon-kembali" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span></span>
+    </a>
+    <a class="logo" href="KN10S.html">
+      <img alt="Logo KN10S" class="brand-logo"
+        src="img/Untitled-3.png"/>
+      <small>DISCOVER DESIGN</small>
+    </a>
+
+    <nav class="menu" id="mainMenu">
+    </nav>
+
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <main>
+    <!-- ==================================================
+         BAGIAN 2 — BANNER UTAMA
+         Ganti gambar banner pada src="images/banner.jpg".
+         ================================================== -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">KN10S CREATIVE DESIGN PLATFORM</div>
+        <h1>DISCOVER<br><span>YOUR</span> DESIGN.</h1>
+        <p>
+          Temukan inspirasi, eksplorasi kreativitas, dan kumpulkan ide desain
+          terbaik dalam satu ruang. Dibuat untuk dunia jersey, apparel,
+          dan identitas visual KN10S.
+        </p>
+        <div class="hero-buttons">
+          <a class="button" href="#discover">JELAJAHI DESAIN ↗</a>
+          <a class="button button-outline" href="#submit">KIRIM KARYA</a>
+        </div>
+      </div>
+
+      <img class="hero-image" src="img/m 1.png" alt="Banner desain KN10S">
+    </section>
+
+    <!-- ==================================================
+         BAGIAN 3 — GALERI DESAIN
+         Tambah/edit desain di bagian DATA DESAIN pada script.
+         ================================================== -->
+    <section class="section" id="discover">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CURATED COLLECTION</div>
+          <h2>Discover Design</h2>
+        </div>
+        <p id="designCount">06 DESAIN TERSEDIA</p>
+      </div>
+
+      <div class="toolbar">
+        <input
+          class="search"
+          id="searchInput"
+          type="search"
+          placeholder="Cari desain, motif, atau kategori..."
+        >
+        <select class="sort" id="sortSelect">
+          <option value="newest">Terbaru</option>
+          <option value="az">Nama A–Z</option>
+        </select>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category-button active" data-category="Semua">Semua</button>
+        <button class="category-button" data-category="Jersey">Jersey</button>
+        <button class="category-button" data-category="Motif">Motif</button>
+        <button class="category-button" data-category="Logo">Logo</button>
+        <button class="category-button" data-category="Apparel">Apparel</button>
+      </div>
+
+      <div class="design-grid" id="designGrid"></div>
+      <div class="empty-message" id="emptyMessage">
+        Desain tidak ditemukan. Coba kata kunci lain.
+      </div>
+    </section>
+
+    <!-- ==================================================
+         BAGIAN 4 — SUBMIT DESAIN
+         Input file ini hanya memilih file di perangkat.
+         ================================================== -->
+    <section class="upload-section" id="submit">
+      <div>
+        <div class="eyebrow">SHARE YOUR CREATIVITY</div>
+        <h2>Punya desain menarik?</h2>
+        <p>
+          Pilih gambar dari perangkat untuk melihat nama file yang dipilih.
+          Fitur ini belum mengunggah gambar ke server.
+        </p>
+      </div>
+
+      <div>
+        <input type="file" id="imageUpload" accept="image/*" hidden>
+        <button class="button" onclick="document.getElementById('imageUpload').click()">
+          PILIH FILE DESAIN +
+        </button>
+        <div class="file-name" id="selectedFileName"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         BAGIAN 5 — TENTANG
+         ================================================== -->
+    <section class="section" id="about">
+      <div class="eyebrow">ABOUT KN10S</div>
+      <h2>One space for ideas.<br>One place to discover design.</h2>
+      <p style="max-width:600px;color:#999;line-height:1.8;font-size:13px">
+        Discover Design KN10S adalah ruang inspirasi visual untuk
+        mengeksplorasi konsep jersey, motif, apparel, dan identitas brand.
+      </p>
+    </section>
+  </main>
+
+  <!-- BAGIAN 6 — FOOTER -->
+  <footer class="footer">
+    <strong>KN10S</strong>
+    <span>DISCOVER DESIGN — CREATIVE SPACE</span>
+    <span>© 2026 KN10S. ALL RIGHTS RESERVED.</span>
+  </footer>
+
+  <!-- BAGIAN 7 — POPUP PREVIEW -->
+  <div class="modal" id="designModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="eyebrow">DESIGN PREVIEW</div>
+      <h2 id="modalTitle">Nama desain</h2>
+      <img class="modal-image" id="modalImage" src="" alt="Preview desain">
+      <p id="modalDescription" style="color:#aaa;font-size:13px;line-height:1.7"></p>
+      <button class="button button-outline" onclick="closeModal()">TUTUP</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==================================================
+       DATA DESAIN — BAGIAN PALING MUDAH UNTUK DIEDIT
+
+       Untuk mengganti gambar:
+       image: "images/nama-gambar.jpg"
+
+       Untuk menambah desain:
+       Salin satu blok { ... }, lalu ganti nama, kategori,
+       kode, deskripsi, dan nama file gambarnya.
+       ================================================== */
+
+    const designs = [
+      {
+        name: "KAOS TRIPLEA",
+        category: "KAOS",
+        code: "KN10S / kaos 1",
+        image: "img/kaos 1.jpeg",
+        description: "CUSTOM ORI."
+      },
+
+      {
+        name: "KAOS TRIPLEA",
+        category: "KAOS",
+        code: "KN10S / kaos 2",
+        image: "img/kaos 2.jpeg",
+        description: "CUSTOM ORI."
+      },
+
+      {
+        name: "KAOS TRIPLEA",
+        category: "KAOS",
+        code: "KN10S / kaos 3",
+        image: "img/kaos 3.jpeg",
+        description: "CUSTOM ORI."
+      },
+
+      {
+        name: "KAOS TRIPLEA",
+        category: "KAOS",
+        code: "KN10S / kaos 4",
+        image: "img/kaos 4.jpeg",
+        description: "CUSTOM ORI."
+      },
+
+      {
+        name: "KAOS TRIPLEA",
+        category: "KAOS",
+        code: "KN10S / kaos 5",
+        image: "img/kaos 5.jpeg",
+        description: "CUSTOM ORI."
+      },
+      
+    ];
+
+    /* ==================================================
+       PENGATURAN GALERI
+       ================================================== */
+
+    let selectedCategory = "Semua";
+
+    const designGrid = document.getElementById("designGrid");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+
+    function renderDesigns() {
+      const keyword = searchInput.value.toLowerCase();
+
+      let filteredDesigns = designs.filter(function(design) {
+        const matchesCategory =
+          selectedCategory === "Semua" ||
+          design.category === selectedCategory;
+
+        const matchesKeyword =
+          design.name.toLowerCase().includes(keyword) ||
+          design.category.toLowerCase().includes(keyword);
+
+        return matchesCategory && matchesKeyword;
+      });
+
+      if (sortSelect.value === "az") {
+        filteredDesigns.sort(function(a, b) {
+          return a.name.localeCompare(b.name);
+        });
+      }
+
+      designGrid.innerHTML = "";
+
+      filteredDesigns.forEach(function(design) {
+        const card = document.createElement("article");
+        card.className = "design-card";
+
+        card.innerHTML = `
+          <img src="${design.image}" alt="${design.name}"
+               onerror="this.src='images/desain-01.svg'">
+          <div class="design-info">
+            <h3>${design.name}</h3>
+            <p>${design.category}</p>
+            <div class="design-bottom">
+              <span class="design-code">${design.code}</span>
+              <button class="detail-button">LIHAT DETAIL ↗</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".detail-button").addEventListener("click", function() {
+          openModal(design);
+        });
+
+        designGrid.appendChild(card);
+      });
+
+      document.getElementById("designCount").textContent =
+        String(filteredDesigns.length).padStart(2, "0") +
+        " DESAIN TERSEDIA";
+
+      document.getElementById("emptyMessage").style.display =
+        filteredDesigns.length ? "none" : "block";
+    }
+
+    /* ==================================================
+       FILTER KATEGORI DAN PENCARIAN
+       ================================================== */
+
+    document.querySelectorAll(".category-button").forEach(function(button) {
+      button.addEventListener("click", function() {
+        document.querySelector(".category-button.active")
+          .classList.remove("active");
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+        renderDesigns();
+      });
+    });
+
+    searchInput.addEventListener("input", renderDesigns);
+    sortSelect.addEventListener("change", renderDesigns);
+
+    /* ==================================================
+       PREVIEW DETAIL DESAIN
+       ================================================== */
+
+    function openModal(design) {
+      document.getElementById("modalTitle").textContent = design.name;
+      document.getElementById("modalImage").src = design.image;
+      document.getElementById("modalImage").alt = design.name;
+      document.getElementById("modalDescription").textContent =
+        design.description + " | Kategori: " + design.category;
+
+      document.getElementById("designModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("designModal").classList.remove("show");
+    }
+
+    function closeModalOutside(event) {
+      if (event.target.id === "designModal") {
+        closeModal();
+      }
+    }
+
+    /* ==================================================
+       MENU HP
+       ================================================== */
+
+    function toggleMenu() {
+      document.getElementById("mainMenu").classList.toggle("open");
+    }
+
+    /* ==================================================
+       PILIH FILE GAMBAR
+       Catatan: belum menyimpan file ke website/server.
+       ================================================== */
+
+    document.getElementById("imageUpload").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+
+      document.getElementById("selectedFileName").textContent =
+        file ? "File dipilih: " + file.name : "";
+    });
+
+    /* Tampilkan semua desain saat halaman dibuka */
+    renderDesigns();
+  </script>
+</body>
+</html>

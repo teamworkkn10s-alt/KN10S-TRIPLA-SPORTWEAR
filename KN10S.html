@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#090909" name="theme-color"/>
+  <title>
+   KN10S — Jersey Culture
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   /* =========================================================
+   1. PENGATURAN DASAR & WARNA
+   2. NAVIGASI DAN HERO
+   3. TENTANG KN10S
+   4. KOLEKSI DAN DETAIL PRODUK
+   5. GALERI DAN KONTAK
+   6. FOOTER, ANIMASI, RESPONSIVE
+   ========================================================= */
+:root {
+    --red: #ffffff;
+    --black: #090909;
+    --white: #f4f3ef;
+    --muted: #999;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans",sans-serif;
+    overflow-x: hidden;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+nav {
+    height: 78px;
+    padding: 0 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(9,9,9,.86);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #242424;
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+.brand-logo {
+    display: block;
+    width: 400px;
+    height: 50px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0) invert(1);
+}
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+.nav-links a {
+    transition: .25s;
+}
+.nav-links a:hover {
+    color: var(--red);
+}
+.menu {
+    display: none;
+    background: none;
+    color: white;
+    border: 0;
+    font-size: 25px;
+}
+.hero {
+    min-height: 100vh;
+    padding: 150px 7vw 70px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 74% 48%,#242424 0%,#151515 30%,#090909 68%);
+}
+.hero:before {
+    content: ;
+    position: absolute;
+    right: -4vw;
+    top: 12%;
+    font: 900 33vw/.8 "Barlow Condensed";
+    color: #ffffff06;
+}
+.hero-copy {
+    width: 54%;
+    position: relative;
+    z-index: 2;
+}
+.kicker {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--red);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.kicker:before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    background: var(--red);
+    vertical-align: middle;
+    margin-right: 12px;
+}
+h1,.heading {
+    font: 900 clamp(65px,10vw,145px)/.83 "Barlow Condensed";
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+h1 {
+    margin: 25px 0;
+}
+h1 span,.heading span {
+    color: var(--red);
+}
+.hero-copy p {
+    max-width: 420px;
+    color: #aaa;
+    line-height: 1.85;
+    font-size: 14px;
+}
+.hero-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.btn {
+    display: inline-block;
+    border: 1px solid #555;
+    padding: 15px 22px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+.btn.red {
+    background: var(--red);
+    border-color: var(--red);
+}
+.btn:hover {
+    background: #fff;
+    color: #111;
+    border-color: #fff;
+    transform: translateY(-4px);
+}
+.hero-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    height: 88%;
+    display: grid;
+    place-items: center;
+}
+.hero-art:before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    box-shadow: 0 0 90px #ffffff12,inset 0 0 80px #ffffff10;
+}
+.hero-art img {
+    position: relative;
+    z-index: 1;
+    width: min(88%,650px);
+    height: 88%;
+    object-fit: cover;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 35px 65px #0009;
+    filter: grayscale(100%) contrast(1.08) brightness(.78);
+    animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+    50% {
+        transform: translateY(-18px) rotate(-4deg);
+    }
+}
+.stamp {
+    position: absolute;
+    right: 10%;
+    top: 22%;
+    z-index: 3;
+    border: 1px solid #777;
+    border-radius: 50%;
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 800 12px "Barlow Condensed";
+    letter-spacing: 2px;
+    transform: rotate(12deg);
+}
+.stamp b {
+    color: var(--red);
+    font-size: 23px;
+}
+.ticker {
+    background: var(--red);
+    color: #080808;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    transform: rotate(-1deg) scale(1.02);
+    position: relative;
+    z-index: 3;
+}
+.ticker div {
+    display: inline-flex;
+    animation: move 25s linear infinite;
+}
+.ticker span {
+    font: 900 26px "Barlow Condensed";
+    letter-spacing: 2px;
+    padding: 0 24px;
+}
+@keyframes move {
+    to {
+        transform: translateX(-50%);
+    }
+}
+section {
+    padding: 105px 7vw;
+}
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 42px;
+}
+.heading {
+    font-size: clamp(48px,7vw,88px);
+    margin-top: 12px;
+}
+.section-head p {
+    max-width: 320px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    background: #eeeae3;
+    color: #111;
+}
+.about-visual {
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+.about-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .85;
+    transition: 1s;
+}
+.about-visual:hover img {
+    transform: scale(1.06);
+}
+.about-visual:after {
+    content: ;
+    position: absolute;
+    bottom: 15px;
+    left: 22px;
+    font: 900 72px "Barlow Condensed";
+    color: white;
+}
+.about-copy p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 14px;
+    margin: 24px 0;
+}
+.about-copy .heading {
+    font-size: clamp(55px,7vw,90px);
+}
+.about-copy .heading span {
+    color: #111;
+}
+.about .kicker {
+    color: #111;
+}
+.about .kicker:before {
+    background: #111;
+}
+.about-copy .btn {
+    color: #111;
+    border-color: #111;
+}
+.about-copy .btn:hover {
+    background: #111;
+    color: white;
+}
+.collection {
+    background: #101010;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+.item {
+    background: #171717;
+    overflow: hidden;
+    transition: .4s;
+}
+.item:hover {
+    transform: translateY(-8px);
+    background: #211617;
+}
+.item-image {
+    height: 340px;
+    background: linear-gradient(145deg,#282828,#101010);
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.item-image:before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #ffffff18;
+    filter: blur(35px);
+}
+.item-image img {
+    position: relative;
+    z-index: 1;
+    width: 86%;
+    height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 18px #000);
+    transition: .5s;
+}
+.item:hover img {
+    transform: scale(1.1) rotate(-4deg);
+}
+.number {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    color: #fff;
+    background: var(--red);
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+.item-info {
+    padding: 22px;
+}
+.item-info h3 {
+    font: 800 27px "Barlow Condensed";
+    text-transform: uppercase;
+}
+.item-info p {
+    font-size: 11px;
+    color: #999;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+.item-info a {
+    display: inline-block;
+    margin-top: 17px;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+}
+.detail-art {
+    height: 570px;
+    background: radial-gradient(circle,#242424,#141414 65%);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.detail-art img {
+    height: 90%;
+    width: 85%;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 25px #000);
+    transition: .6s;
+}
+.detail-art:hover img {
+    transform: scale(1.06) rotate(-3deg);
+}
+.detail-copy p {
+    color: #999;
+    line-height: 1.9;
+    font-size: 14px;
+    margin: 23px 0;
+}
+.specs {
+    border-top: 1px solid #333;
+    margin-top: 25px;
+}
+.spec {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    font-size: 12px;
+}
+.spec span:first-child {
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.spec span:last-child {
+    font-weight: 700;
+    text-align: right;
+}
+.gallery {
+    background: #eeeae3;
+    color: #111;
+}
+.gallery .section-head p {
+    color: #666;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr .8fr;
+    grid-template-rows: 230px 230px;
+    gap: 12px;
+}
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(25%);
+    transition: .6s;
+}
+.gallery-grid img:hover {
+    filter: grayscale(0);
+    transform: scale(1.02);
+}
+.gallery-grid img:first-child {
+    grid-row: span 2;
+}
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+}
+.contact p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 20px;
+    max-width: 400px;
+}
+.social {
+    display: grid;
+    gap: 15px;
+    margin-top: 35px;
+}
+.social a {
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+.social a:hover {
+    color: var(--red);
+    padding-left: 8px;
+}
+.contact-card {
+    border: 1px solid #333;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 270px;
+}
+.contact-card small {
+    color: var(--red);
+    letter-spacing: 2px;
+    font-weight: 800;
+    font-size: 10px;
+}
+.contact-card h3 {
+    font: 800 42px "Barlow Condensed";
+    margin: 14px 0;
+}
+.contact-card p {
+    margin: 0;
+}
+footer {
+    border-top: 1px solid #292929;
+    padding: 32px 7vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+footer strong {
+    font: 900 25px "Barlow Condensed";
+    color: white;
+}
+footer strong span {
+    color: var(--red);
+}
+footer .brand-logo {
+    width: 300px;
+    height: 45px;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .8s,transform .8s;
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (max-width:850px) {
+    .hero-copy {
+        width: 65%;
+    }
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .about,.detail {
+        gap: 35px;
+    }
+}
+@media (max-width:620px) {
+    .brand-logo {
+        width: 400px;
+        height: 50px;
+    }
+    nav {
+        height: 68px;
+    }
+    .menu {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101010;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .hero {
+        min-height: 830px;
+        padding: 130px 7vw 50px;
+        align-items: flex-start;
+    }
+    .hero-copy {
+        width: 100%;
+    }
+    h1 {
+        font-size: clamp(75px,18vw,112px);
+    }
+    .hero-art {
+        width: 100%;
+        height: 49%;
+        opacity: .8;
+    }
+    .hero-art img {
+        width: 75%;
+    }
+    .stamp {
+        top: 49%;
+        right: 8%;
+        width: 75px;
+        height: 75px;
+        font-size: 10px;
+    }
+    section {
+        padding: 76px 7vw;
+    }
+    .section-head {
+        display: block;
+    }
+    .section-head p {
+        margin-top: 17px;
+    }
+    .about,.detail,.contact {
+        grid-template-columns: 1fr;
+    }
+    .about-visual {
+        height: 360px;
+        order: 2;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .item-image {
+        height: 320px;
+    }
+    .detail-art {
+        height: 400px;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 170px;
+    }
+    .gallery-grid img:first-child {
+        grid-row: span 2;
+    }
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*:before,*:after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+  </style>
+ </head>
+ <body>
+  <!-- =====================================================
+     NAVIGASI UTAMA
+===================================================== -->
+  <nav>
+   <a aria-label="KN10S home" class="logo" href="#home">
+    <img alt="Logo KN10S" class="brand-logo" src="img/Untitled-3.png"/>
+   </a>
+   <div class="nav-links" id="links">
+    <a href="About.html">
+     About
+    </a>
+    <a href="Collection.html">
+     Collection
+    </a>
+    <a href="Detail.html">
+     Product Detail
+    </a>
+    <a href="Contact.html">
+     Contact
+    </a>
+   </div>
+   <button aria-label="Buka navigasi" class="menu" id="menu">
+    ☰
+   </button>
+  </nav>
+  <!-- =====================================================
+     HERO / BERANDA
+===================================================== -->
+  <header class="hero" id="home">
+   <div class="hero-copy reveal">
+    <div class="kicker">
+     YOUR GAME YOUR STLYE
+    </div>
+    <h1>
+     Wear Your
+     <br/>
+     <span>
+      Identity.
+     </span>
+    </h1>
+    <p>
+     Lebih dari sekadar pakaian olahraga. Setiap jersey membawa karakter, kreativitas, dan cerita di balik sebuah identitas.
+    </p>
+    <div class="hero-links">
+     <a class="btn red" href="#collection">
+      Explore Collection ↘
+     </a>
+     <a class="btn" href="#about">
+      Discover KN10S x TRIPLE A
+     </a>
+    </div>
+   </div>
+   <div class="hero-art">
+    <img alt="Foto kemasan dan identitas brand KN10S" src="img/100.jpeg"/>
+   </div>
+   <div class="stamp">
+    DESIGN
+    <br/>
+    <b>
+     WITH
+    </b>
+    <br/>
+    IDENTITY
+   </div>
+  </header>
+  <div class="ticker">
+   <div>
+    <span>
+     YOUR GAME - YOUR STLYE ✳ Jersey Culture ✳ Made With Identity ✳ KN10S X TRIPLE A ✳
+    </span>
+    <span>
+     YOUR GAME - YOUR STLYE ✳ Jersey Culture ✳ Made With Identity ✳ KN10S X TRIPLE A ✳
+    </span>
+   </div>
+  </div>
+  <!-- =====================================================
+     TENTANG KN10S
+===================================================== -->
+  <section class="about" id="about">
+   <div class="about-visual reveal">
+    <img alt="Suasana sepak bola" src="img/IN.png"/>
+   </div>
+   <div class="about-copy reveal">
+    <div class="kicker">
+     01 — About The Brand
+    </div>
+    <h2 class="heading">
+     A Story
+     <br/>
+     Behind
+     <span>
+      The Shirt.
+     </span>
+    </h2>
+    <p>
+     KN10S & TRIPLE A adalah ruang untuk menampilkan karakter melalui desain jersey. Kami menggabungkan semangat olahraga, eksplorasi visual, dan identitas lokal menjadi karya yang punya cerita.
+    </p>
+    <p>
+     Setiap detail memiliki alasan. Setiap warna membawa makna. Setiap koleksi menjadi representasi dari ide dan proses kreatif.
+    </p>
+    <a class="btn" href="#collection">
+     View The Collection ↘
+    </a>
+   </div>
+  </section>
+  <!-- =====================================================
+     KOLEKSI PRODUK
+===================================================== -->
+  <section class="collection" id="collection">
+   <div class="section-head reveal">
+    <div>
+     <div class="kicker">
+      02 — Selected Works
+     </div>
+     <h2 class="heading">
+      Jersey
+      <span>
+       Collection.
+      </span>
+     </h2>
+    </div>
+    <p>
+     Kenali karakter dari setiap koleksi. Jelajahi permainan warna, komposisi grafis, dan detail desain yang membedakannya.
+    </p>
+   </div>
+   <div class="grid">
+    <article class="item reveal">
+     <div class="item-image">
+      <span class="number">
+       COLLECTION 01
+      </span>
+      <img alt="Jersey koleksi merah" src="img/0.jpeg"/>
+     </div>
+     <div class="item-info">
+      <h3>
+       SPESIAL — limited edition
+      </h3>
+      <p>
+       Karakter utama dengan nuansa berani dan komposisi visual yang tegas.
+      </p>
+      <a href="SPESIAL.html">
+       Discover Design ↗
+      </a>
+     </div>
+    </article>
+    <article class="item reveal">
+     <div class="item-image">
+      <span class="number">
+       COLLECTION 02
+      </span>
+      <img alt="Jersey koleksi kedua" src="img/m 1.png"/>
+     </div>
+     <div class="item-info">
+      <h3>
+       t-SHIRT CASUAL — ORI
+      </h3>
+      <p>
+       Eksplorasi kontras warna dengan tampilan yang bersih dan dinamis.
+      </p>
+      <a href="CASUAL.html">
+       Discover Design ↗
+      </a>
+     </div>
+    </article>
+    <article class="item reveal">
+     <div class="item-image">
+      <span class="number">
+       COLLECTION 03
+      </span>
+      <img alt="Koleksi jersey spesial" src="img/9.jpeg"/>
+     </div>
+     <div class="item-info">
+      <h3>
+       CUSTOM — Special ORDER 
+      </h3>
+      <p>
+       Terinspirasi dari cerita, tempat, dan semangat yang membentuk identitas.
+      </p>
+      <a href="CUSTOM.html">
+       Discover Design ↗
+      </a>
+     </div>
+    </article>
+   </div>
+  </section>
+  <!-- =====================================================
+     DETAIL PRODUK
+===================================================== -->
+  <section class="detail" id="detail">
+   <div class="detail-art reveal">
+    <img alt="Detail visual jersey" src="img/Untitled-3.png"/>
+   </div>
+   <div class="detail-copy reveal">
+    <div class="kicker">
+     03 — Design Philosophy
+    </div>
+    <h2 class="heading">
+     Details Make
+     <br/>
+     <span>
+      The Difference.
+     </span>
+    </h2>
+    <p>
+     Desain jersey KN10S mengeksplorasi keseimbangan antara fungsi dan ekspresi visual. Motif, warna, dan elemen grafis dirancang sebagai satu kesatuan identitas.
+    </p>
+    <div class="specs">
+     <div class="spec">
+      <span>
+       Design Direction
+      </span>
+      <span>
+       Sport / Street Culture
+      </span>
+     </div>
+     <div class="spec">
+      <span>
+       Visual Character
+      </span>
+      <span>
+       Bold &amp; Dynamic
+      </span>
+     </div>
+     <div class="spec">
+      <span>
+       Graphic Element
+      </span>
+      <span>
+       Pattern &amp; Typography
+      </span>
+     </div>
+     <div class="spec">
+      <span>
+       Brand Statement
+      </span>
+      <span>
+       YOUR GAME . YOUR STLYE
+      </span>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- =====================================================
+     GALERI
+===================================================== -->
+  <section class="gallery" id="gallery">
+   <div class="section-head reveal">
+    <div>
+     <div class="kicker">
+      04 — Visual Archive
+     </div>
+     <h2 class="heading">
+      The
+      <span>
+       Gallery.
+      </span>
+     </h2>
+    </div>
+    <p>
+     Potongan visual yang memperlihatkan atmosfer, inspirasi, dan karakter di balik dunia KN10S.
+    </p>
+   </div>
+   <div class="gallery-grid reveal">
+    <img alt="Galeri jersey satu" src="img/0.jpeg"/>
+    <img alt="Galeri jersey dua" src="img/1.jpeg"/>
+    <img alt="Galeri sepak bola" src="img/9.jpeg"/>
+    <img alt="Galeri sepak bola" src="img/m 1.png" />
+    <img alt="Galeri sepak bola" src="img/kaos 1.jpeg " />
+   </div>
+  </section>
+  <!-- =====================================================
+     KONTAK
+===================================================== -->
+  <section class="contact" id="contact">
+   <div class="reveal">
+    <div class="kicker">
+     05 — Stay Connected
+    </div>
+    <h2 class="heading">
+     Follow The
+     <br/>
+     <span>
+      Culture.
+     </span>
+    </h2>
+    <p>
+     Ikuti perjalanan KN10S, lihat rilisan koleksi terbaru, dan kenali lebih dekat proses kreatif di balik setiap desain.
+    </p>
+    <div class="social">
+     <a href="https://www.instagram.com/kn10s.id/" rel="noopener" target="_blank">
+      INSTAGRAM ↗
+     </a>
+     <a href="https://tiktok.com/" rel="noopener" target="_blank">
+      TIKTOK ↗
+     </a>
+     <a href="https://l.instagram.com/?u=https%3A%2F%2Fwa.me%2F628132021104%3Futm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadD0_y8OW1ax2_8gniIwoh033WhcvTeLLXPY7SXP2CvvAUY1GZ0RWAqEhiY_Q_aem_a0snZPE-QcchFXuul5ZCoQ&e=AUCNHGs5pQIMelpA4VhGYgw7ORC5xk6C_l9TQ155GgbV7rBB3geIpLec8efwvWcLmRVhUtTWPiUegsafQ8lMoZ3X2X2QYMmzT8bFUSBAAK-zaZfUwWpv7yrpP3ENRuDkUfmyuUw">
+       WHATSAPP↗
+     </a>
+    </div>
+   </div>
+   <div class="contact-card reveal">
+    <small>
+     KN10S / BRAND STATEMENT
+    </small>
+    <h3>
+     YOUR GAME - YOUR STLYE.
+    </h3>
+    <p>
+     Wear your identity. Tell your story. Celebrate the process.
+    </p>
+   </div>
+  </section>
+  <!-- =====================================================
+     FOOTER
+===================================================== -->
+  <footer>
+   <a aria-label="KN10S home" class="logo" href="#home">
+    <img alt="Logo KN10S" class="brand-logo" src="img/Untitled-3.png"/>
+   </a>
+   <strong>
+    YOUR GAME -
+    <span>
+     YOUR STYLE.
+    </span>
+   </strong>
+   <div>
+    © 2018 KN10S — BRAND SPORTSWEAR
+   </div>
+  </footer>
+  <!-- =====================================================
+     JAVASCRIPT / INTERAKSI MENU DAN ANIMASI
+===================================================== -->
+  <script>
+   // Menu navigasi untuk tampilan mobile
+   const menu = document.getElementById('menu');
+   const links = document.getElementById('links');
+
+   menu.addEventListener('click', () => {
+       links.classList.toggle('open');
+   });
+
+   // Tutup menu setelah salah satu tautan dipilih
+   links.querySelectorAll('a').forEach((link) => {
+       link.addEventListener('click', () => {
+           links.classList.remove('open');
+       });
+   });
+
+   // Animasi elemen saat masuk ke area layar
+   const observer = new IntersectionObserver(
+       (entries) => {
+           entries.forEach((entry) => {
+               if (entry.isIntersecting) {
+                   entry.target.classList.add('show');
+                   observer.unobserve(entry.target);
+               }
+           });
+       },
+       { threshold: 0.12 }
+   );
+
+   document.querySelectorAll('.reveal').forEach((element) => {
+       observer.observe(element);
+   });
+</script>
+ </body>
+</html>

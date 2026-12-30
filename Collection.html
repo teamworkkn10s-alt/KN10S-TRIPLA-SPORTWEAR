@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Collection — KN10S × TRIPLE A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* 01. WARNA WEBSITE */
+    :root {
+      --background: #090909;
+      --surface: #121212;
+      --surface-light: #1b1b1b;
+      --border: #303030;
+      --text: #f5f5f5;
+      --muted: #999999;
+      --white: #ffffff;
+    }
+
+    /* 02. PENGATURAN DASAR */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+.header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 75px;
+      padding: 0 5%;
+      background: rgba(9, 9, 9, .96);
+      border-bottom: 1px solid var(--border);
+    }
+
+.btn-kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-kembali:hover {
+    background: white;
+    color: black;
+}
+
+/* ICON PANAH */
+.icon-kembali {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+
+/* LOGO KN10S */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 150px;
+    height: 42px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0) invert(1);
+}
+
+.logo small {
+    margin-top: 2px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+    .menu { display: flex; gap: 25px; }
+    .menu a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .menu a:hover { color: var(--white); }
+    .menu-button {
+      display: none;
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 24px;
+    }
+
+    /* 04. TOMBOL */
+    .button {
+      display: inline-block;
+      padding: 13px 19px;
+      border: 1px solid var(--white);
+      border-radius: 3px;
+      background: var(--white);
+      color: #111111;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: #555555;
+    }
+    
+
+    
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{height:78px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#090909ed;backdrop-filter:blur(15px);border-bottom:1px solid #242424}
+.brand{font:900 31px/.9 'Barlow Condensed';letter-spacing:1px}.brand span{color:#999}
+.nav-links{display:flex;gap:28px;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}
+.nav-links a:hover{color:#aaa}.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{padding:105px 7vw 65px;min-height:42vh;display:flex;align-items:end;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#292929,#151515 34%,#090909 72%)}
+.hero:after{content:'SELECT';position:absolute;right:-2vw;bottom:-4vw;font:900 25vw/.8 'Barlow Condensed';color:#ffffff08}
+.kicker{font-size:10px;letter-spacing:3px;font-weight:800}.kicker:before{content:'';display:inline-block;width:30px;height:2px;background:white;vertical-align:middle;margin-right:12px}
+h1{font:900 clamp(65px,11vw,135px)/.82 'Barlow Condensed';text-transform:uppercase;letter-spacing:-2px;margin:24px 0;position:relative;z-index:1}
+h1 span{color:#999}.hero p{max-width:500px;color:#aaa;font-size:14px;line-height:1.85;position:relative;z-index:1}
+main{padding:75px 7vw 105px;background:#101010}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.intro h2{font:900 clamp(45px,6vw,76px)/.9 'Barlow Condensed';text-transform:uppercase}
+.intro p{max-width:320px;color:#888;font-size:13px;line-height:1.8}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.choice{min-height:490px;position:relative;overflow:hidden;background:linear-gradient(145deg,#292929,#111);display:flex;align-items:end;border:1px solid #292929;transition:.4s}
+.choice:hover{transform:translateY(-7px);border-color:#777}
+.choice:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,#0009 40%,transparent 100%);z-index:1}
+.choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:grayscale(100%);transition:.6s}
+.choice:first-child img{object-fit:contain;padding:35px;filter:grayscale(100%) contrast(1.1);opacity:.85}
+.choice:hover img{transform:scale(1.045);filter:grayscale(35%)}
+.choice-content{position:relative;z-index:2;padding:35px;width:100%}
+.choice small{font-size:10px;letter-spacing:2px;color:#bbb;font-weight:800}
+.choice h3{font:900 clamp(48px,7vw,88px)/.85 'Barlow Condensed';text-transform:uppercase;margin:15px 0}
+.choice p{color:#bbb;font-size:13px;line-height:1.8;max-width:390px}
+.link{display:inline-block;margin-top:24px;padding:14px 20px;background:#f4f3ef;color:#090909;font-size:10px;letter-spacing:1.4px;font-weight:900;transition:.25s}
+.link:hover{background:#aaa;transform:translateY(-3px)}
+footer{border-top:1px solid #292929;padding:30px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:10px;letter-spacing:1px}
+footer strong{font:900 25px 'Barlow Condensed';color:white}footer strong span{color:#aaa}
+@media(max-width:700px){nav{height:68px}.menu{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;width:100%;padding:25px;background:#101010;flex-direction:column;gap:22px}.nav-links.open{display:flex}
+.hero{min-height:370px;padding:85px 7vw 55px}.intro{display:block}.intro p{margin-top:16px}.choices{grid-template-columns:1fr}.choice{min-height:420px}.choice-content{padding:25px}footer{flex-direction:column;text-align:center}}
+
+</style>
+</head>
+<body>
+<header class="header">
+    <a class="btn-kembali" href="KN10S.html" aria-label="Kembali ke halaman utama KN10S">
+        <svg class="icon-kembali" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+        <span></span>
+    </a>
+    <a class="logo" href="KN10S.html">
+        <img alt="Logo KN10S" class="brand-logo"
+            src="img/Untitled-3.png" />
+        <small>DISCOVER DESIGN</small>
+    </a>
+
+    <nav class="menu" id="mainMenu">
+    </nav>
+
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+</header>
+
+<div class="nav-links" id="links"><a href="KN10S.html">Home</a><a href="Collection.html">Collection</a><a href="About.html">About</a><a href="Detail.html">Product Detail</a><a href="Contact.html">Contact</a></div></nav>
+<header class="hero"><div><div class="kicker">KN10S × TRIPLE A / SELECT YOUR BRAND</div>
+<h1>Choose Your<br><span>Collection.</span></h1><p>Pilih brand yang ingin kamu jelajahi. Setiap koleksi memiliki karakter, gaya, dan identitasnya sendiri.</p></div></header>
+<main><div class="intro"><h2>Two Brands.<br><span style="color:#999">One Culture.</span></h2><p>Masuk ke halaman koleksi masing-masing brand untuk melihat pilihan desain dan produk.</p></div>
+<div class="choices">
+<a class="choice" href="collection KN10S.html"><img src="img/0.jpeg" alt="Koleksi jersey KN10S"><div class="choice-content"><small>01 / JERSEY CULTURE</small><h3>KN10S<br>COLLECTION</h3><p>Jersey, casual wear, dan custom design dengan karakter visual khas KN10S.</p><span class="link">EXPLORE KN10S ↗</span></div></a>
+<a class="choice" href="Collection TRIPLEA.html"><img src="img/m 1.png" alt="Koleksi apparel TRIPLE A"><div class="choice-content"><small>02 / SPORTSWEAR</small><h3>TRIPLE A<br>COLLECTION</h3><p>Jelajahi apparel TRIPLE A dengan tampilan sporty, clean, dan identitas yang kuat.</p><span class="link">EXPLORE TRIPLE A ↗</span></div></a>
+</div></main>
+<footer><a class="brand" href="KN10S.html">KN10S <span>× TRIPLE A</span></a><strong>YOUR GAME - <span>YOUR STYLE.</span></strong><div>© 2026 — JERSEY CULTURE</div></footer>
+<script>const menu=document.getElementById('menu'),links=document.getElementById('links');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));</script>
+</body></html>
